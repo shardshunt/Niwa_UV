@@ -6,14 +6,39 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
-from homeassistant.const import CONF_NAME
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+)
+from homeassistant.const import (
+    CONF_API_KEY,
+    CONF_LATITUDE,
+    CONF_LONGITUDE,
+    CONF_NAME,
+)
+from homeassistant.helpers.selector import (
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
+)
 
-from .const import DEFAULT_NAME, DOMAIN
+from .const import (
+    CONF_PROTECTION_THRESHOLD,
+    CONF_SCAN_INTERVAL,
+    DEFAULT_NAME,
+    DEFAULT_PROTECTION_THRESHOLD,
+    DEFAULT_SCAN_INTERVAL_MINUTES,
+    DOMAIN,
+)
 
 STEP_USER_DATA_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_NAME, default=DEFAULT_NAME): str,
+        vol.Required(CONF_API_KEY): str,
+        vol.Required(CONF_LATITUDE): vol.Coerce(float),
+        vol.Required(CONF_LONGITUDE): vol.Coerce(float),
     }
 )
 
@@ -23,6 +48,11 @@ class NiwaUvConfigFlow(ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
 
+    @staticmethod
+    def async_get_options_flow(config_entry: ConfigEntry) -> NiwaUvOptionsFlow:
+        """Return the options flow."""
+        return NiwaUvOptionsFlow()
+
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -31,16 +61,82 @@ class NiwaUvConfigFlow(ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             name = user_input[CONF_NAME].strip() or DEFAULT_NAME
-            await self.async_set_unique_id(name.lower())
-            self._abort_if_unique_id_configured()
+            latitude = user_input[CONF_LATITUDE]
+            longitude = user_input[CONF_LONGITUDE]
 
-            return self.async_create_entry(
-                title=name,
-                data={CONF_NAME: name},
-            )
+            if not -90 <= latitude <= 90:
+                errors[CONF_LATITUDE] = "invalid_latitude"
+            elif not -180 <= longitude <= 180:
+                errors[CONF_LONGITUDE] = "invalid_longitude"
+            else:
+                api_key = user_input[CONF_API_KEY].strip()
+                if not api_key:
+                    errors[CONF_API_KEY] = "invalid_api_key"
+                else:
+                    unique_id = f"{latitude:.6f},{longitude:.6f}"
+                    await self.async_set_unique_id(unique_id)
+                    self._abort_if_unique_id_configured()
+
+                    return self.async_create_entry(
+                        title=name,
+                        data={
+                            CONF_NAME: name,
+                            CONF_API_KEY: api_key,
+                            CONF_LATITUDE: latitude,
+                            CONF_LONGITUDE: longitude,
+                        },
+                    )
 
         return self.async_show_form(
             step_id="user",
             data_schema=STEP_USER_DATA_SCHEMA,
             errors=errors,
+        )
+
+
+class NiwaUvOptionsFlow(OptionsFlow):
+    """Handle NIWA UV options."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Manage NIWA UV options."""
+        if user_input is not None:
+            return self.async_create_entry(title="", data=user_input)
+
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema(
+                {
+                    vol.Optional(
+                        CONF_PROTECTION_THRESHOLD,
+                        default=self.config_entry.options.get(
+                            CONF_PROTECTION_THRESHOLD,
+                            DEFAULT_PROTECTION_THRESHOLD,
+                        ),
+                    ): NumberSelector(
+                        NumberSelectorConfig(
+                            min=1.0,
+                            max=15.0,
+                            step=0.1,
+                            mode=NumberSelectorMode.BOX,
+                        )
+                    ),
+                    vol.Optional(
+                        CONF_SCAN_INTERVAL,
+                        default=self.config_entry.options.get(
+                            CONF_SCAN_INTERVAL,
+                            DEFAULT_SCAN_INTERVAL_MINUTES,
+                        ),
+                    ): NumberSelector(
+                        NumberSelectorConfig(
+                            min=10,
+                            max=180,
+                            step=5,
+                            mode=NumberSelectorMode.BOX,
+                            unit_of_measurement="min",
+                        )
+                    ),
+                }
+            ),
         )

@@ -5,12 +5,32 @@
         "title": "NIWA UV",
         "description": "Set up a NIWA UV integration instance.",
         "data": {
-          "name": "Name"
+          "name": "Name",
+          "api_key": "NIWA API key",
+          "latitude": "Latitude",
+          "longitude": "Longitude"
         }
       }
     },
     "abort": {
       "already_configured": "This location or name is already configured."
+    },
+    "error": {
+      "invalid_api_key": "Enter a valid NIWA API key.",
+      "invalid_latitude": "Latitude must be between -90 and 90.",
+      "invalid_longitude": "Longitude must be between -180 and 180."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NIWA UV options",
+        "description": "Configure UV protection and update settings.",
+        "data": {
+          "protection_threshold": "Sun protection threshold",
+          "scan_interval": "Update interval (minutes)"
+        }
+      }
     }
   },
   "entity": {
