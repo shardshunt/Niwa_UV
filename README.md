@@ -1,63 +1,67 @@
-# NIWA UV (Home Assistant Custom Integration)
+<p align="center">
+  <img src="custom_components/niwa_uv/brand/logo.svg" alt="NIWA UV" width="160">
+</p>
 
-A Home Assistant custom integration for NIWA UV data, structured for HACS.
+# NIWA UV for Home Assistant
 
-## Setup
+[![HACS: Custom repository](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
+[![Latest release](https://img.shields.io/github/v/release/shardshunt/Niwa_UV?display_name=tag)](https://github.com/shardshunt/Niwa_UV/releases)
+[![Tests](https://github.com/shardshunt/Niwa_UV/actions/workflows/tests.yml/badge.svg)](https://github.com/shardshunt/Niwa_UV/actions/workflows/tests.yml)
 
-Add **NIWA UV** from the Home Assistant Integrations page. Enter:
+View NIWA UV forecasts in Home Assistant, including current UV Index, clear-sky
+comparison, daily peak, risk category, and the sun-protection window.
 
-- A name for the integration
-- Your NIWA API key
-- The latitude and longitude for the forecast location (pre-filled from your
-  Home Assistant home location and editable)
+> **HACS availability:** The integration is not yet in the HACS default store.
+> Install it as a custom repository for now.
 
-The integration provides a UV Index sensor, clear-sky UV forecast, current risk
-level, daily peak, cloud attenuation, and sun-protection window.
+## Install with HACS
 
-## Tests
+[![Open your Home Assistant instance and find NIWA UV in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=shardshunt&repository=Niwa_UV&category=integration)
 
-Run the unit and Home Assistant compatibility checks in the Python environment
-used by Home Assistant:
+Or add it manually:
 
-```bash
-python -m unittest discover -s tests -v
-```
+1. In HACS, open **Integrations** and select **⋮ → Custom repositories**.
+2. Add `https://github.com/shardshunt/Niwa_UV` with category **Integration**.
+3. Find **NIWA UV**, select **Download**, and restart Home Assistant.
 
-For the Docker setup, run the tests against the installed Home Assistant runtime:
+## Set up
 
-```bash
-docker exec homeassistant python -m unittest discover -s /config/dev/Niwa_UV/tests -v
-```
+1. In Home Assistant, open **Settings → Devices & services → Add integration**.
+2. Search for **NIWA UV**.
+3. Create an account at the [NIWA Developer Portal](https://developer.niwa.co.nz/),
+   sign in, open **Apps**, create an app, enable the **UV API**, and copy its API
+   key into the form.
+4. Choose a name and forecast location. Latitude and longitude start with your
+   Home Assistant home location and can be changed.
 
-GitHub Actions installs the Home Assistant version declared as the HACS minimum,
-then runs the same tests and syntax/metadata checks. These checks cover isolated
-code behavior and API imports; they cannot guarantee that every HA installation,
-custom integration, or external NIWA service will behave correctly at runtime.
+The integration refreshes every **30 minutes** by default. Change the interval
+or the sun-protection threshold in the integration's **Configure** options.
 
-## Structure
+## What you get
 
-```text
-.
-├── .gitignore
-├── README.md
-├── hacs.json
-└── custom_components/
-    └── niwa_uv/
-        ├── __init__.py
-        ├── config_flow.py
-        ├── const.py
-        ├── coordinator.py
-        ├── manifest.json
-        ├── sensor.py
-        ├── strings.json
-        └── translations/
-            └── en.json
-```
+The **UV Index** sensor reports the forecast cloudy-sky UV Index. Its attributes
+include clear-sky UV, today's peaks, risk level, estimated protection start and
+end times, cloud attenuation, and forecast points.
 
-## Local Development Note
+UV forecasts are estimates. Follow local health guidance and use your own
+judgment when making sun-safety decisions.
 
-Because this repository uses the HACS layout (`custom_components/niwa_uv/`), Home Assistant looks for `niwa_uv` directly inside `custom_components/`. This repo lives at `/DATA/AppData/homeassistant/dev/Niwa_UV` with a relative symlink so it resolves both on the host and inside Home Assistant's `/config` container mount:
+## Troubleshooting
 
-```bash
-ln -s ../dev/Niwa_UV/custom_components/niwa_uv /DATA/AppData/homeassistant/custom_components/niwa_uv
-```
+- **Setup or authentication fails:** confirm the API key is copied correctly
+  and that the **UV API** is enabled for its app.
+- **No forecast or the sensor is unavailable:** check the HA logs for `niwa_uv`
+  errors and confirm the location is supported by NIWA's UV API.
+- **HTTP 429 / rate limit:** leave the polling interval at its 30-minute
+  default; repeated requests may be limited by NIWA.
+
+Data is provided by [NIWA](https://www.niwa.co.nz/).
+
+## AI disclosure
+
+AI tools assisted with development and documentation. The project maintainer is
+responsible for reviewing and releasing changes.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

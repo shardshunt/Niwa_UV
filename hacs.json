@@ -1,4 +1,5 @@
 {
   "name": "NIWA UV",
+  "country": "NZ",
   "homeassistant": "2026.12.0"
 }
