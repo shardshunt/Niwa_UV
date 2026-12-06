@@ -39,9 +39,16 @@ or the sun-protection threshold in the integration's **Configure** options.
 
 ## What you get
 
-The **UV Index** sensor reports the forecast cloudy-sky UV Index. Its attributes
-include clear-sky UV, today's peaks, risk level, estimated protection start and
-end times, cloud attenuation, and forecast points.
+The **UV Index** sensor remains the overview entity and keeps the detailed
+cloudy- and clear-sky forecast arrays in its attributes. Separate entities are
+also created for:
+
+- Clear-sky UV Index and UV risk level
+- Cloudy-sky and clear-sky daily peaks, with their peak times
+- Cloud attenuation
+- Sun-protection start and end times
+- **Sun Protection Required** binary sensor, which turns on when the configured
+  UV threshold is reached
 
 UV forecasts are estimates. Follow local health guidance and use your own
 judgment when making sun-safety decisions.

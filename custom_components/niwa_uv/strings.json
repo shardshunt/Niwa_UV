@@ -40,6 +40,45 @@
     "sensor": {
       "uv_index": {
         "name": "UV Index"
+      },
+      "uv_index_clear_sky": {
+        "name": "Clear-sky UV Index"
+      },
+      "uv_risk_level": {
+        "name": "UV Risk Level",
+        "state": {
+          "low": "Low",
+          "moderate": "Moderate",
+          "high": "High",
+          "very_high": "Very high",
+          "extreme": "Extreme"
+        }
+      },
+      "uv_peak_today": {
+        "name": "Peak UV Today"
+      },
+      "uv_peak_today_time": {
+        "name": "Peak UV Time Today"
+      },
+      "uv_peak_clear_sky_today": {
+        "name": "Clear-sky Peak UV Today"
+      },
+      "uv_peak_clear_sky_today_time": {
+        "name": "Clear-sky Peak UV Time Today"
+      },
+      "uv_cloud_attenuation": {
+        "name": "Cloud Attenuation"
+      },
+      "uv_protection_start": {
+        "name": "Sun Protection Starts"
+      },
+      "uv_protection_end": {
+        "name": "Sun Protection Ends"
+      }
+    },
+    "binary_sensor": {
+      "sun_protection_required": {
+        "name": "Sun Protection Required"
       }
     }
   }

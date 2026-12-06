@@ -14,7 +14,9 @@ from packaging.version import Version
 from homeassistant.config_entries import OptionsFlow
 from homeassistant.const import CONF_API_KEY, CONF_LATITUDE, CONF_LONGITUDE, CONF_NAME
 
+from custom_components.niwa_uv.binary_sensor import BINARY_SENSOR_DESCRIPTION
 from custom_components.niwa_uv.config_flow import NiwaUvConfigFlow
+from custom_components.niwa_uv.sensor import SENSOR_DESCRIPTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,6 +36,7 @@ class HomeAssistantCompatibilityTests(unittest.IsolatedAsyncioTestCase):
         for module in (
             "custom_components.niwa_uv",
             "custom_components.niwa_uv.api",
+            "custom_components.niwa_uv.binary_sensor",
             "custom_components.niwa_uv.config_flow",
             "custom_components.niwa_uv.coordinator",
             "custom_components.niwa_uv.parser",
@@ -41,6 +44,25 @@ class HomeAssistantCompatibilityTests(unittest.IsolatedAsyncioTestCase):
         ):
             with self.subTest(module=module):
                 importlib.import_module(module)
+
+    def test_forecast_values_have_individual_entities(self) -> None:
+        sensor_keys = {description.key for description in SENSOR_DESCRIPTIONS}
+
+        self.assertIn("uv_index", sensor_keys)
+        self.assertTrue(
+            {
+                "uv_index_clear_sky",
+                "uv_risk_level",
+                "uv_peak_today",
+                "uv_peak_today_time",
+                "uv_peak_clear_sky_today",
+                "uv_peak_clear_sky_today_time",
+                "uv_cloud_attenuation",
+                "uv_protection_start",
+                "uv_protection_end",
+            }.issubset(sensor_keys)
+        )
+        self.assertEqual(BINARY_SENSOR_DESCRIPTION.key, "sun_protection_required")
 
     def test_options_flow_uses_current_home_assistant_initialization(self) -> None:
         options_flow = NiwaUvConfigFlow.async_get_options_flow(None)
