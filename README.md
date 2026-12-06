@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="custom_components/niwa_uv/brand/logo.svg" alt="NIWA UV" width="160">
+  <img src="images/niwa_uv_logo.svg" alt="NIWA UV" width="160">
 </p>
 
 # NIWA UV for Home Assistant

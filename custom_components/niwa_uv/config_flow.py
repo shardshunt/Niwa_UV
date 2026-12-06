@@ -95,6 +95,9 @@ class NiwaUvConfigFlow(ConfigFlow, domain=DOMAIN):
                 }
             ),
             errors=errors,
+            description_placeholders={
+                "developer_portal_url": "https://developer.niwa.co.nz/"
+            },
         )
 
 
