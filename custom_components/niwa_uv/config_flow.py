@@ -33,15 +33,6 @@ from .const import (
     DOMAIN,
 )
 
-STEP_USER_DATA_SCHEMA = vol.Schema(
-    {
-        vol.Required(CONF_NAME, default=DEFAULT_NAME): str,
-        vol.Required(CONF_API_KEY): str,
-        vol.Required(CONF_LATITUDE): vol.Coerce(float),
-        vol.Required(CONF_LONGITUDE): vol.Coerce(float),
-    }
-)
-
 
 class NiwaUvConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for NIWA UV."""
@@ -89,7 +80,20 @@ class NiwaUvConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=STEP_USER_DATA_SCHEMA,
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_NAME, default=DEFAULT_NAME): str,
+                    vol.Required(CONF_API_KEY): str,
+                    vol.Required(
+                        CONF_LATITUDE,
+                        default=self.hass.config.latitude,
+                    ): vol.Coerce(float),
+                    vol.Required(
+                        CONF_LONGITUDE,
+                        default=self.hass.config.longitude,
+                    ): vol.Coerce(float),
+                }
+            ),
             errors=errors,
         )
 

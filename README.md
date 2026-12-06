@@ -8,7 +8,8 @@ Add **NIWA UV** from the Home Assistant Integrations page. Enter:
 
 - A name for the integration
 - Your NIWA API key
-- The latitude and longitude for the forecast location
+- The latitude and longitude for the forecast location (pre-filled from your
+  Home Assistant home location and editable)
 
 The integration provides a UV Index sensor, clear-sky UV forecast, current risk
 level, daily peak, cloud attenuation, and sun-protection window.

@@ -3,12 +3,15 @@
     "step": {
       "user": {
         "title": "NIWA UV",
-        "description": "Set up a NIWA UV integration instance.",
+        "description": "Location fields default to your Home Assistant home coordinates.",
         "data": {
           "name": "Name",
           "api_key": "NIWA API key",
           "latitude": "Latitude",
           "longitude": "Longitude"
+        },
+        "data_description": {
+          "api_key": "1. Open the [NIWA Developer Portal](https://developer.niwa.co.nz/) and create an account.\n2. Sign in and select **Apps**.\n3. Create an app and enable the **UV API**.\n4. Copy the app's API key into this field."
         }
       }
     },
