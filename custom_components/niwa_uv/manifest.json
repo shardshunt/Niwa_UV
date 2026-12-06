@@ -1,0 +1,12 @@
+{
+  "domain": "niwa_uv",
+  "name": "NIWA UV",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/your-username/Niwa_UV",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/your-username/Niwa_UV/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

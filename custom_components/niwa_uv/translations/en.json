@@ -1,0 +1,23 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NIWA UV",
+        "description": "Set up a NIWA UV integration instance.",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This location or name is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "uv_index": {
+        "name": "UV Index"
+      }
+    }
+  }
+}
