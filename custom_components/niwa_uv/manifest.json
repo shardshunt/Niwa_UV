@@ -1,6 +1,7 @@
 {
   "domain": "niwa_uv",
   "name": "NIWA UV",
+  "categories": ["weather_alerts.forecasts"],
   "codeowners": ["@shardshunt"],
   "config_flow": true,
   "dependencies": [],

@@ -88,6 +88,10 @@ class HomeAssistantCompatibilityTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(values[CONF_LATITUDE], latitude)
         self.assertEqual(values[CONF_LONGITUDE], longitude)
+        self.assertEqual(
+            result["description_placeholders"]["developer_portal_url"],
+            "https://developer.niwa.co.nz/",
+        )
         for translation_file in (
             ROOT / "custom_components/niwa_uv/strings.json",
             ROOT / "custom_components/niwa_uv/translations/en.json",
@@ -95,7 +99,7 @@ class HomeAssistantCompatibilityTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(translation_file=translation_file.name):
                 strings = json.loads(translation_file.read_text())
                 self.assertIn(
-                    "https://developer.niwa.co.nz/",
+                    "{developer_portal_url}",
                     strings["config"]["step"]["user"]["data_description"][
                         "api_key"
                     ],
